@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wassab Store | متجر وصاب</title>
+  <link rel="icon" href="logo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #0d336b;
+      --blue2: #1b5bb5;
+      --gold: #e3a82f;
+      --bg: #f5f7fb;
+      --ink: #17223b
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: Cairo, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink)
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: 0
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      box-shadow: 0 2px 12px #0d336b18
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--blue);
+      direction: ltr
+    }
+
+    .brand img {
+      height: 46px;
+      mix-blend-mode: multiply
+    }
+
+    .brand b {
+      color: var(--gold)
+    }
+
+    .cartBtn {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-weight: 600
+    }
+
+    .cartBtn span {
+      background: var(--gold);
+      color: var(--blue);
+      border-radius: 20px;
+      padding: 0 8px;
+      margin-inline-start: 6px
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      color: #fff;
+      text-align: center;
+      padding: 42px 20px;
+      border-bottom: 5px solid var(--gold)
+    }
+
+    .hero h1 {
+      font-size: 1.8rem
+    }
+
+    .hero p {
+      opacity: .9;
+      margin-top: 6px
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px
+    }
+
+    #search {
+      width: 100%;
+      padding: 12px 18px;
+      border: 2px solid #dde4f0;
+      border-radius: 30px;
+      background: #fff
+    }
+
+    #cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 0
+    }
+
+    #cats button {
+      white-space: nowrap;
+      padding: 6px 18px;
+      border-radius: 30px;
+      background: #fff;
+      color: var(--blue);
+      border: 1px solid #cfd9ea
+    }
+
+    #cats button.on {
+      background: var(--gold);
+      border-color: var(--gold);
+      font-weight: 800
+    }
+
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 14px
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px #0d336b12;
+      display: flex;
+      flex-direction: column;
+      position: relative
+    }
+
+    .pic {
+      aspect-ratio: 1;
+      background: #eaf0f9;
+      display: grid;
+      place-items: center;
+      font-size: 3rem
+    }
+
+    .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #d93a3a;
+      color: #fff;
+      border-radius: 20px;
+      padding: 0 10px;
+      font-size: .75rem
+    }
+
+    .info {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1
+    }
+
+    .info h3 {
+      font-size: 1rem
+    }
+
+    .info p {
+      font-size: .8rem;
+      color: #6b7690;
+      flex: 1
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--blue)
+    }
+
+    del {
+      color: #99a;
+      font-weight: 400;
+      font-size: .8rem;
+      margin-inline-start: 6px
+    }
+
+    .add {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px
+    }
+
+    .add:active {
+      background: var(--gold)
+    }
+
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: #0008;
+      z-index: 9;
+      display: none
+    }
+
+    #overlay.open {
+      display: block
+    }
+
+    aside {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(420px, 100%);
+      background: #fff;
+      padding: 16px;
+      overflow-y: auto
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .head button {
+      background: none;
+      font-size: 1.6rem
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .qty button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #eaf0f9;
+      font-weight: 800
+    }
+
+    .total {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 14px 0;
+      color: var(--blue)
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      border: 1px solid #cfd9ea;
+      border-radius: 10px
+    }
+
+    .send {
+      width: 100%;
+      background: #1faf54;
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 800
+    }
+
+    .empty {
+      text-align: center;
+      color: #889;
+      padding: 30px;
+      grid-column: 1/-1
+    }
+
+    footer {
+      text-align: center;
+      background: var(--blue);
+      color: #fff;
+      padding: 22px;
+      margin-top: 30px
+    }
+
+    footer a {
+      color: var(--gold)
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand"><img src="logo.jpg" alt=""> <span>Wassab <b>Store</b></span></div>
+    <button class="cartBtn" id="openCart">🛒 السلة<span id="count">0</span></button>
+  </header>
+  <section class="hero">
+    <h1>أهلاً بك في متجر وصاب</h1>
+    <p>اختر منتجاتك وأرسل طلبك عبر واتساب بضغطة واحدة</p>
+  </section>
+  <main>
+    <input id="search" placeholder="🔍 ابحث عن منتج...">
+    <div id="cats"></div>
+    <div id="grid"></div>
+  </main>
+  <footer>للتواصل: <a id="contact" target="_blank" rel="noopener">واتساب</a><br>© Wassab Store</footer>
+
+  <div id="overlay">
+    <aside>
+      <div class="head">
+        <h2>سلة الطلبات</h2><button id="close" aria-label="إغلاق">×</button>
+      </div>
+      <div id="items"></div>
+      <div class="total" id="total"></div>
+      <form id="order">
+        <input name="name" placeholder="الاسم" required>
+        <input name="phone" type="tel" placeholder="رقم الهاتف" required>
+        <input name="address" placeholder="العنوان (المحافظة / المنطقة)" required>
+        <textarea name="note" placeholder="ملاحظات (اختياري)"></textarea>
+        <button class="send">إرسال الطلب عبر واتساب</button>
+      </form>
+    </aside>
+  </div>
+
+  <script src="products.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const money = n => n.toLocaleString("en-US") + " " + STORE.currency;
+    let cart = {}, cat = "الكل";
+    try { cart = JSON.parse(localStorage.getItem("wassabCart")) || {}; } catch (e) { }
+    const find = id => PRODUCTS.find(p => p.id == id);
+    for (const id in cart) if (!find(id)) delete cart[id];
+
+    function el(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function drawCats() {
+      $("cats").replaceChildren(...["الكل", ...new Set(PRODUCTS.map(p => p.category))].map(c => {
+        const b = el("button", c === cat ? "on" : "", c);
+        b.onclick = () => { cat = c; drawCats(); drawGrid(); };
+        return b;
+      }));
+    }
+    function drawGrid() {
+      const q = $("search").value.trim();
+      const list = PRODUCTS.filter(p => (cat === "الكل" || p.category === cat) && (p.name + p.desc).includes(q));
+      $("grid").replaceChildren(...list.map(p => {
+        const card = el("article", "card"), pic = el("div", "pic", p.image ? null : "🛍️");
+        if (p.image) { const i = el("img"); i.src = p.image; i.alt = p.name; i.loading = "lazy"; pic.append(i); }
+        const info = el("div", "info"), price = el("div", "price", money(p.price));
+        if (p.oldPrice) { price.append(el("del", "", money(p.oldPrice))); card.append(el("span", "tag", "خصم")); }
+        const b = el("button", "add", "أضف للسلة");
+        b.onclick = () => { change(p.id, 1); b.textContent = "✓ تمت الإضافة"; setTimeout(() => b.textContent = "أضف للسلة", 900); };
+        info.append(el("h3", "", p.name), el("p", "", p.desc), price, b);
+        card.append(pic, info);
+        return card;
+      }));
+      if (!list.length) $("grid").append(el("div", "empty", "لا توجد منتجات"));
+    }
+    const total = () => Object.entries(cart).reduce((s, [id, q]) => s + find(id).price * q, 0);
+    function change(id, d) {
+      cart[id] = (cart[id] || 0) + d;
+      if (cart[id] <= 0) delete cart[id];
+      try { localStorage.setItem("wassabCart", JSON.stringify(cart)); } catch (e) { }
+      drawCart();
+    }
+    function drawCart() {
+      const entries = Object.entries(cart);
+      $("count").textContent = entries.reduce((s, [, q]) => s + q, 0);
+      $("items").replaceChildren(...entries.map(([id, q]) => {
+        const p = find(id), row = el("div", "row"), name = el("div", "", p.name), box = el("div", "qty");
+        name.append(el("div", "price", money(p.price * q)));
+        const minus = el("button", "", "−"), plus = el("button", "", "+");
+        minus.onclick = () => change(id, -1); plus.onclick = () => change(id, 1);
+        box.append(plus, el("b", "", q), minus);
+        row.append(name, box);
+        return row;
+      }));
+      if (!entries.length) $("items").append(el("div", "empty", "السلة فارغة"));
+      $("total").textContent = "الإجمالي: " + money(total());
+      $("order").hidden = !entries.length;
+    }
+    $("order").onsubmit = e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const lines = Object.entries(cart).map(([id, q]) => `• ${find(id).name} × ${q} = ${money(find(id).price * q)}`);
+      let msg = `*طلب جديد من ${STORE.name}*\n\n${lines.join("\n")}\n\n*الإجمالي: ${money(total())}*\n\nالاسم: ${f.get("name")}\nالهاتف: ${f.get("phone")}\nالعنوان: ${f.get("address")}`;
+      if (f.get("note")) msg += `\nملاحظات: ${f.get("note")}`;
+      location.href = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`;
+    };
+    $("search").oninput = drawGrid;
+    $("openCart").onclick = () => $("overlay").classList.add("open");
+    $("close").onclick = () => $("overlay").classList.remove("open");
+    $("overlay").onclick = e => { if (e.target.id === "overlay") e.target.classList.remove("open"); };
+    $("contact").href = "https://wa.me/" + STORE.whatsapp;
+    drawCats(); drawGrid(); drawCart();
+  </script>
+</body>
+
+</html>
